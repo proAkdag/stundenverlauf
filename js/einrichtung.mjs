@@ -1,23 +1,23 @@
 // Stundenverlauf · js/einrichtung.mjs — die Einrichtung: Stunden des Tages, Kurs, Heute, Material, Ablauf, Start.
-import { FACH_LISTE, FAECHER, MATERIAL, FORM, ARBEIT, MUSTER_MAX, formName, halb } from '../logic/konstanten.mjs?v=3.1.0';
-import { heute, neuePhase, standardPlan, pruefePlan, pruefeMuster, neueId, hatGetipptes, planSumme, phaseEinsetzen, pruefeLink, PHASEN_MAX } from '../logic/plan.mjs?v=3.1.0';
-import { offeneVon, letzteStunde as letzteStundeVon, planWieLetzte, offenAlsNeu, bausteinVorschlaege } from '../logic/kurse.mjs?v=3.1.0';
-import { bauFenster, fensterName, laufFrisch, selbstlaufAb } from '../logic/uhren.mjs?v=3.1.0';
-import { stichpunkt } from '../logic/auftragstext.mjs?v=3.1.0';
-import { stundentypenFuer, planAusTyp, gleicherName } from '../logic/stundentypen.mjs?v=3.1.0';
-import { verloreneTexte, musterStellen, freiAusPlan } from '../logic/vorausfuellen.mjs?v=3.1.0';
-import { datumVon, vergangen } from '../logic/tage.mjs?v=3.1.0';
-import { DATEN } from '../logic/bausteine_daten.mjs?v=3.1.0';
-import { $, h, icon, melde } from './dom.mjs?v=3.1.0';
-import { S, lage, haken, plan, fachAnzeige, schreibe, speichere, setzeFarbe } from './zustand.mjs?v=3.1.0';
-import { segment, stepper, auftragFeld } from './eingabe.mjs?v=3.1.0';
-import { bausteinReihe, reiheHaken } from './bausteine.mjs?v=3.1.0';
-import { malTagWerkzeug, initStundenplan } from './stundenplan_ansicht.mjs?v=3.1.0';
-import { starteBuehne, wachGeht } from './buehne.mjs?v=3.1.0';
-import { weitergeben, eingangLesen, initAustausch } from './austausch.mjs?v=3.1.0';
-import { scannen } from './scanner.mjs?v=3.1.0';
+import { FACH_LISTE, FAECHER, MATERIAL, FORM, ARBEIT, MUSTER_MAX, formName, halb } from '../logic/konstanten.mjs';
+import { heute, neuePhase, standardPlan, pruefePlan, pruefeMuster, neueId, hatGetipptes, planSumme, phaseEinsetzen, pruefeLink, PHASEN_MAX } from '../logic/plan.mjs';
+import { offeneVon, letzteStunde as letzteStundeVon, planWieLetzte, offenAlsNeu, bausteinVorschlaege } from '../logic/kurse.mjs';
+import { bauFenster, fensterName, laufFrisch, selbstlaufAb } from '../logic/uhren.mjs';
+import { stichpunkt } from '../logic/auftragstext.mjs';
+import { stundentypenFuer, planAusTyp, gleicherName } from '../logic/stundentypen.mjs';
+import { verloreneTexte, musterStellen, freiAusPlan } from '../logic/vorausfuellen.mjs';
+import { datumVon, vergangen } from '../logic/tage.mjs';
+import { DATEN } from '../logic/bausteine_daten.mjs';
+import { $, h, icon, melde } from './dom.mjs';
+import { S, lage, haken, plan, fachAnzeige, schreibe, speichere, setzeFarbe } from './zustand.mjs';
+import { segment, stepper, auftragFeld } from './eingabe.mjs';
+import { bausteinReihe, reiheHaken } from './bausteine.mjs';
+import { malTagWerkzeug, initStundenplan } from './stundenplan_ansicht.mjs';
+import { starteBuehne, wachGeht } from './buehne.mjs';
+import { weitergeben, eingangLesen, initAustausch } from './austausch.mjs';
+import { scannen } from './scanner.mjs';
 // Tageswahl im Kopf, vergangene Tage, Ausfall, „nach der Stunde“ (Klassenbuch): js/tage_ansicht.mjs
-import { malTage, initTage, startErlaubt, ausfallKnopf, malAngebot } from './tage_ansicht.mjs?v=3.1.0';
+import { malTage, initTage, startErlaubt, ausfallKnopf, malAngebot } from './tage_ansicht.mjs';
 
 const laufGueltig = () => laufFrisch(S) && S.lauf.stunde === S.aktiv;
 

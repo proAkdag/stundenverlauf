@@ -2,18 +2,17 @@
 /* Muster Werft-Arena guest.js: Kamera → BarcodeDetector, wo es ihn gibt, sonst jsQR (Apache-2.0, aus der Arena, erst beim
    ersten Scan geladen). Die Vorschau ist klein und unscharf: am Beamer gespiegelt soll niemand zu erkennen sein —
    gelesen wird das Kamerabild, nicht die Vorschau. */
-import { planTeilIn } from '../logic/planlink.mjs?v=3.1.0';
-import { $ } from './dom.mjs?v=3.1.0';
-import { S, schreibe } from './zustand.mjs?v=3.1.0';
+import { planTeilIn } from '../logic/planlink.mjs';
+import { $ } from './dom.mjs';
+import { S, schreibe } from './zustand.mjs';
 
-// jsQR trägt dieselbe Version wie dieses Modul (?v= im eigenen Pfad), sonst fände der Service Worker es nicht im Cache
-const VERSION = new URL(import.meta.url).searchParams.get('v');
+// jsQR unter genau der URL der Cache-Liste (ohne Query), sonst fände der Service Worker es nicht im Cache
 let scanStrom = null, scanLauf = 0, scanZiel = null;
 function jsqrLaden() {
   if (window.jsQR) return Promise.resolve(true);
   return new Promise(fertig => {
     const s = document.createElement('script');
-    s.src = './js/vendor/jsqr.js?v=' + VERSION;
+    s.src = './js/vendor/jsqr.js';
     s.onload = () => fertig(typeof window.jsQR === 'function');
     s.onerror = () => fertig(false);
     document.head.append(s);

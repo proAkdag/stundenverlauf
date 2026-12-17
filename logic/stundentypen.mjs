@@ -1,8 +1,8 @@
 // Stundenverlauf · logic/stundentypen.mjs — mitgelieferte Stundentypen je Fach (Daten: bausteine_daten.mjs) zu einem Plan machen.
 // Ein Tipp setzt Ablauf, Minuten und Material (Konzept VORAUSFUELLEN.md §4: −32 % Tipps). Passt die Summe nicht zur
 // Stundenlänge, wird nichts gestreckt: die Lücke kommt mit zurück und die Einrichtung zeigt sie („Luft“ / „zu viel“).
-import { FAECHER } from './konstanten.mjs?v=3.1.0';
-import { neuePhase, pruefeMaterial, pruefeEigenes, planSumme, hat } from './plan.mjs?v=3.1.0';
+import { FAECHER } from './konstanten.mjs';
+import { neuePhase, pruefeMaterial, pruefeEigenes, planSumme, hat } from './plan.mjs';
 
 export const gleicherName = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
